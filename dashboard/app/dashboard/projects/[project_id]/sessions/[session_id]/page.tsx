@@ -13,12 +13,12 @@ import Link from 'next/link';
 export default async function Page({
   params,
 }: {
-  params: {
+  params: Promise<{
     project_id: string;
     session_id: string;
-  };
+  }>;
 }) {
-  const { project_id: projectId, session_id: sessionId } = params;
+  const { project_id: projectId, session_id: sessionId } = await params;
   const session = await auth();
   const user = session?.user;
 

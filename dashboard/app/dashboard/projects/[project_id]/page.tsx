@@ -6,24 +6,17 @@ import ErrorComponent from '@/app/ui/dashboard/project/error-component';
 import type { ProjectSession } from '@/types/project';
 import { CiCirclePlus } from 'react-icons/ci';
 
-import dynamic from 'next/dynamic';
+import { ProjectSessions } from '@/app/ui/dashboard/project/client-only';
 import Link from 'next/link';
 import { Tooltip } from 'flowbite-react';
 import { ProjectHeader } from '@/app/ui/dashboard/project/project-header';
 
-const ProjectSessions = dynamic(
-  () => import('@/app/ui/dashboard/project/project-sessions'),
-  {
-    ssr: false,
-  },
-);
-
 export default async function Project({
   params,
 }: {
-  params: { project_id: string };
+  params: Promise<{ project_id: string }>;
 }) {
-  const id = params.project_id;
+  const id = (await params).project_id;
 
   const isActive = (session: ProjectSession) => {
     return session.status === 'Started';

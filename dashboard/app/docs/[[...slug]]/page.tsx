@@ -7,18 +7,18 @@ import { Mdx } from '@/app/ui/docs/mdx';
 import { DOCS_SIDEBAR } from '@/data/docs-sidebar';
 
 interface Props {
-  params: {
-    slug: string[];
-  };
+  params: Promise<{
+    slug?: string[];
+  }>;
 }
 
-function getDoc({ params }: Props) {
-  const slug = params.slug?.join('/') || '';
+async function getDoc({ params }: Props) {
+  const slug = (await params).slug?.join('/') || '';
   return allDocs.find((doc) => doc.url === slug);
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const doc = getDoc({ params });
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const doc = await getDoc({ params });
 
   if (!doc) return {};
 
@@ -32,8 +32,8 @@ export function generateStaticParams() {
   return allDocs.map((doc) => ({ slug: doc.url.split('/') }));
 }
 
-export default function DocPage({ params }: Props) {
-  const doc = getDoc({ params });
+export default async function DocPage({ params }: Props) {
+  const doc = await getDoc({ params });
 
   if (!doc) notFound();
 
