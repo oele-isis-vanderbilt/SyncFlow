@@ -2,28 +2,17 @@ import { projectClient } from '@/app/lib/project-client';
 import CreateApiKeys from '@/app/ui/dashboard/project/create-api-keys';
 import ErrorComponent from '@/app/ui/dashboard/project/error-component';
 import { lusitana } from '@/app/ui/fonts';
-import dynamic from 'next/dynamic';
-
-const ProjectDevices = dynamic(
-  () => import('@/app/ui/dashboard/project/devices'),
-  {
-    ssr: false,
-  },
-);
-
-const ApiKeysTable = dynamic(
-  () => import('@/app/ui/dashboard/project/api-keys'),
-  {
-    ssr: false,
-  },
-);
+import {
+  ApiKeysTable,
+  ProjectDevices,
+} from '@/app/ui/dashboard/project/client-only';
 
 export default async function Page({
   params,
 }: {
-  params: { project_id: string };
+  params: Promise<{ project_id: string }>;
 }) {
-  let projectId = params.project_id;
+  let projectId = (await params).project_id;
 
   let projectApiKeysResult = await projectClient.listApiKeys(projectId);
   let projectDevicesResult = await projectClient.listDevices(projectId);

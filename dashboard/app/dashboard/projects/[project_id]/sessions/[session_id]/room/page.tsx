@@ -8,12 +8,12 @@ import { VideoGrant } from 'livekit-server-sdk';
 export default async function Page({
   params,
 }: {
-  params: {
+  params: Promise<{
     project_id: string;
     session_id: string;
-  };
+  }>;
 }) {
-  const { project_id: projectId, session_id: sessionId } = params;
+  const { project_id: projectId, session_id: sessionId } = await params;
   let session = await auth();
   const user = session?.user;
 

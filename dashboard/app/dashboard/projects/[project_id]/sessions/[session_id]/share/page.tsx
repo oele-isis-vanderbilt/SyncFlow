@@ -9,13 +9,14 @@ export default async function Page({
   params,
   searchParams,
 }: {
-  params: {
+  params: Promise<{
     project_id: string;
     session_id: string;
-  };
-  searchParams?: { [key: string]: string | string[] | undefined };
+  }>;
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const { project_id: projectId, session_id: sessionId } = params;
+  const { project_id: projectId, session_id: sessionId } = await params;
+  const query = await searchParams;
   let session = await auth();
   const user = session?.user;
   // const audioCo
@@ -35,12 +36,12 @@ export default async function Page({
     .map((project) => project.name)
     .unwrapOr('Unknown Project');
 
-  const identity = searchParams?.identity as string;
-  const videoCodec = (searchParams?.videoCodec ||
+  const identity = query?.identity as string;
+  const videoCodec = (query?.videoCodec ||
     'h264') as (typeof videoCodecs)[number];
-  const audioPreset = (searchParams?.audioPreset ||
+  const audioPreset = (query?.audioPreset ||
     'speech') as keyof typeof AudioPresets;
-  const videoPreset = (searchParams?.videoPreset ||
+  const videoPreset = (query?.videoPreset ||
     'h1080') as keyof typeof VideoPresets;
 
   if (!identity) {
